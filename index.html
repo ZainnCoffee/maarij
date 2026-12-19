@@ -453,7 +453,7 @@ function loadedRanges(){
   const r=[];let cur=null;
   DATA.segs.forEach(sg=>{ if(!sg.bait.length){r.push('Muqaddimah penulis');return}
     const a=sg.bait[0],b=sg.bait[sg.bait.length-1];
-    if(cur&&a===cur[1]+1) cur[1]=b; else {cur=[a,b];r.push(cur)} });
+    if(cur&&a<=cur[1]+1) cur[1]=Math.max(cur[1],b); else {cur=[a,b];r.push(cur)} });
   return r.map(x=>typeof x==='string'?x:`<b>bait ${x[0]}–${x[1]}</b>`).join(', ');
 }
 function viewHome(){
